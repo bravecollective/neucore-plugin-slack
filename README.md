@@ -28,7 +28,11 @@ The plugin needs the following environment variables on the Neucore server:
 - NEUCORE_PLUGIN_SLACK_CHANNEL="admin"
 - NEUCORE_PLUGIN_SLACK_TOKEN="the-slack-token"
 
-Install for development:
+## Development
+
 ```shell
+docker build --tag neucore-plugin-slack .
+docker run -it --mount type=bind,source="$(pwd)",target=/app --workdir /app neucore-plugin-slack /bin/sh
+
 composer install
 ```
